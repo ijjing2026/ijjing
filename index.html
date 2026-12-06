@@ -137,8 +137,8 @@ html[data-pencil-color="1"]{--pencil-cursor:url("data:image/png;base64,iVBORw0KG
 // Supabase 프로젝트 URL과 공개(Publishable) 키를 아래에 입력하세요.
 // Secret key, service_role 키는 절대 여기에 넣지 마세요.
 window.IJJING_CONFIG = {
-  url: "https://YOUR_PROJECT.supabase.co",
-  key: "YOUR_PUBLISHABLE_KEY"
+  url: "https://uwsqpkzlgchjvkkwazew.supabase.co",
+  key: "sb_publishable_8U2mMAqz6dwkAHkvQDWztg_VyVQgSpk"
 };
 </script><script>
 (()=>{
@@ -216,7 +216,7 @@ renderProfile();setInterval(renderProfile,60000);
 
 $('admin-export').onclick=exportSite;renderLink();refreshAdmin();
 
-async function init(){if(!window.supabase||!/^https:\/\/[^/]+\.supabase\.co\/?$/.test(cfg.url||'')||!cfg.key||cfg.key.includes('YOUR_')){status('서버 미연결 · index.html 연결 설정 필요');return}try{client=window.supabase.createClient(cfg.url,cfg.key,{auth:{storageKey:'ijjing-live-admin-v1'}});await loadSite();status('공용 서버 연결 완료');client.channel('ijjing-live-updates').on('postgres_changes',{event:'UPDATE',schema:'public',table:'ijjing_site',filter:'id=eq.1'},p=>{if(!saving)accept(p.new)}).subscribe(st=>{if(st==='SUBSCRIBED'){loadSite().catch(()=>{});}});setInterval(()=>{if(!saving)loadSite().catch(()=>{});},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!saving){loadSite().catch(()=>{});}});const {data}=await client.auth.getSession();if(data.session){const {data:admin}=await client.rpc('ijjing_is_admin');unlocked=admin===true;refreshAdmin()}client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){unlocked=false;refreshAdmin()}})}catch(e){status('서버 연결 실패: '+(e.message||'설정 확인'));}}
+async function init(){if(!window.supabase||!/^https:\/\/[^/]+\.supabase\.co\/?$/.test(cfg.url||'')||!cfg.key||cfg.key.includes('YOUR_')){status('서버 미연결 · index.html 연결 설정 필요');return}try{client=window.supabase.createClient(cfg.url,cfg.key,{auth:{storageKey:'ijjing-live-admin-v1'}});await loadSite();status('공용 서버 연결 완료 · 아이찡 연결판');client.channel('ijjing-live-updates').on('postgres_changes',{event:'UPDATE',schema:'public',table:'ijjing_site',filter:'id=eq.1'},p=>{if(!saving)accept(p.new)}).subscribe(st=>{if(st==='SUBSCRIBED'){loadSite().catch(()=>{});}});setInterval(()=>{if(!saving)loadSite().catch(()=>{});},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!saving){loadSite().catch(()=>{});}});const {data}=await client.auth.getSession();if(data.session){const {data:admin}=await client.rpc('ijjing_is_admin');unlocked=admin===true;refreshAdmin()}client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){unlocked=false;refreshAdmin()}})}catch(e){status('서버 연결 실패: '+(e.message||'설정 확인'));}}
 init();
 })();
 </script><script>(()=>{const root=document.documentElement,b=document.getElementById('theme-toggle');let mode='day';try{mode=localStorage.getItem('ijjing-theme')==='night'?'night':'day'}catch(e){}function apply(){let night=mode==='night';root.dataset.theme=mode;b.innerHTML=night?'<span aria-hidden="true">☀</span> 낮 모드':'<span aria-hidden="true">☾</span> 밤 모드';b.setAttribute('aria-pressed',String(night));b.setAttribute('aria-label',night?'낮 모드 전환':'밤 모드 전환')}b.onclick=()=>{mode=mode==='night'?'day':'night';try{localStorage.setItem('ijjing-theme',mode)}catch(e){}apply()};apply()})();</script><script>(()=>{
